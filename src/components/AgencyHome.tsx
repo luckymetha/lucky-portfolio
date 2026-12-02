@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { ArrowDownRight, ArrowUpRight, PanelsTopLeft, ShoppingBag, Workflow } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { PROJECTS } from "@/data/portfolio-data";
@@ -27,6 +28,24 @@ const featured = [
 
 export function AgencyHome() {
   const { lang, t } = useLanguage();
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const elements = root.current?.querySelectorAll<HTMLElement>("[data-agency-reveal]");
+    if (!elements?.length || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.setAttribute("data-agency-reveal", "visible");
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.14 });
+
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
   const chat = studioWhatsApp(undefined, lang);
   const templateCount = layouts.length;
   const menu = [
@@ -39,7 +58,7 @@ export function AgencyHome() {
   ];
 
   return (
-    <div className="agency" id="top">
+    <div className="agency" id="top" ref={root}>
       <header className="agency-header">
         <div className="agency-shell agency-nav">
           <Link href="/" className="agency-brand"><span aria-hidden="true">LW</span>{studioName}</Link>
@@ -52,7 +71,7 @@ export function AgencyHome() {
 
       <main>
         <section id="studio" className="agency-shell agency-hero" aria-labelledby="studio-title">
-          <div>
+          <div className="agency-hero-copy">
             <p className="agency-kicker" lang="en">{studioSlogan}</p>
             <h1 id="studio-title">{t({ id: "Website yang bekerja", en: "Websites that work" })} <em>{t({ id: "untuk bisnismu.", en: "for your business." })}</em></h1>
             <p className="agency-intro">{t({ id: "Lucky Web Studio merancang dan membangun website untuk memperkenalkan bisnis, menjual produk, dan memudahkan layanan pelanggan.", en: "Lucky Web Studio designs and builds websites that introduce your business, sell products, and make customer service easier." })}</p>
@@ -74,7 +93,7 @@ export function AgencyHome() {
           <h2 id="services-title">{t({ id: "Layanan website", en: "Website services" })}</h2>
           <div className="agency-services">
             {services.map(({ icon: Icon, title, copy }) => (
-              <article key={title.id}>
+              <article key={title.id} data-agency-reveal="">
                 <Icon size={28} strokeWidth={1.5} aria-hidden="true" />
                 <h3>{t(title)}</h3>
                 <p>{t(copy)}</p>
@@ -90,7 +109,7 @@ export function AgencyHome() {
           </div>
           <div className="agency-projects">
             {featured.map(({ project, name, type }) => (
-              <article key={project.id}>
+              <article key={project.id} data-agency-reveal="">
                 <ProjectVisual project={project} className="agency-project-visual" />
                 <div className="agency-project-meta"><h3>{name}</h3><p>{type}</p></div>
                 <p>{t(project.subtitle)}</p>
@@ -101,7 +120,7 @@ export function AgencyHome() {
         </section>
 
         <section className="agency-shell agency-section" aria-labelledby="agency-templates-title">
-          <div className="agency-catalog">
+          <div className="agency-catalog" data-agency-reveal="">
             <div>
               <h2 id="agency-templates-title">{t({ id: `${templateCount} template website`, en: `${templateCount} website templates` })}</h2>
               <p>{t({ id: "Bandingkan layout untuk bisnis, toko online, portal, dan acara. Pilih desainnya, lalu bawa pilihanmu ke WhatsApp.", en: "Compare layouts for businesses, stores, portals, and events, then share your chosen design on WhatsApp." })}</p>
@@ -117,7 +136,7 @@ export function AgencyHome() {
           </div>
         </section>
 
-        <section className="agency-shell agency-contact" aria-labelledby="agency-contact-title">
+        <section className="agency-shell agency-contact" aria-labelledby="agency-contact-title" data-agency-reveal="">
           <h2 id="agency-contact-title">{t({ id: "Punya rencana bikin website?", en: "Planning a website?" })}</h2>
           <a className="agency-button" href={chat} target="_blank" rel="noopener noreferrer">{t({ id: "Diskusi di WhatsApp", en: "Chat on WhatsApp" })}</a>
         </section>
