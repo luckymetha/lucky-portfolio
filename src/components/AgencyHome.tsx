@@ -9,6 +9,7 @@ import { PROJECTS } from "@/data/portfolio-data";
 import { studioName, studioSlogan, studioWhatsApp } from "@/data/studio";
 import layouts from "@/data/studio-layouts.json";
 import { ProjectVisual } from "./ProjectVisual";
+import { StudioWhatsAppButton } from "./StudioWhatsAppButton";
 
 const services = [
   { icon: PanelsTopLeft, title: { id: "Website bisnis", en: "Business websites" }, copy: { id: "Company profile dan landing page yang menjelaskan penawaranmu dan memudahkan calon pelanggan menghubungi kamu.", en: "Company profiles and landing pages that make your offer clear and help prospects get in touch." } },
@@ -65,7 +66,6 @@ export function AgencyHome() {
           <nav aria-label={t({ id: "Navigasi utama", en: "Main navigation" })}>
             {menu.map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
           </nav>
-          <a className="agency-button agency-nav-chat" href={chat} target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </div>
       </header>
 
@@ -142,6 +142,7 @@ export function AgencyHome() {
         </section>
       </main>
       <footer className="agency-shell agency-footer"><strong>{studioName}</strong><p lang="en">{studioSlogan}</p></footer>
+      <StudioWhatsAppButton language={lang} />
     </div>
   );
 }

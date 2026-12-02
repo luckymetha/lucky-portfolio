@@ -43,3 +43,29 @@
 .studio-preview .demo-top{font-size:1.1rem}
 .studio-preview .demo-top span,.studio-preview .demo-hero p{font-size:.85rem}
 .studio-preview .demo-blocks div{padding:12px}
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio-preview {
+    opacity: 0;
+    transform: translateY(24px) scale(.97);
+    transition: opacity .23s ease, transform .32s cubic-bezier(.22, 1, .36, 1),
+      display .32s allow-discrete, overlay .32s allow-discrete;
+  }
+
+  .studio-preview[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .studio-preview::backdrop {
+    background-color: transparent;
+    transition: background-color .28s ease, display .32s allow-discrete, overlay .32s allow-discrete;
+  }
+
+  .studio-preview[open]::backdrop { background-color: #060913df; }
+
+  @starting-style {
+    .studio-preview[open] { opacity: 0; transform: translateY(24px) scale(.97); }
+    .studio-preview[open]::backdrop { background-color: transparent; }
+  }
+}
