@@ -6,10 +6,12 @@ import { useTheme } from "next-themes";
 import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
 import { Moon, Sun, Menu, X, FileText } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { PROFILE, UI_COPY } from "@/data/portfolio-data";
+import { UI_COPY } from "@/data/portfolio-data";
+import { studioName } from "@/data/studio";
 
 const NAV_ITEMS = [
   { id: "studio", key: "studio" as const },
+  { id: "top", key: "profile" as const },
   { id: "work", key: "work" as const },
   { id: "labs", key: "labs" as const },
   { id: "experience", key: "experience" as const },
@@ -28,7 +30,7 @@ export function Navbar() {
     () => false
   );
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("work");
+  const [activeSection, setActiveSection] = useState<string>("studio");
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const { scrollYProgress } = useScroll();
@@ -77,31 +79,32 @@ export function Navbar() {
         >
           {/* Brand Monogram */}
           <a
-            href="#top"
+            href="#studio"
+            aria-label={studioName}
             className="group flex items-center gap-2.5 focus:outline-none"
           >
             <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-950 font-mono text-xs font-bold tracking-tight text-white transition-transform duration-200 group-hover:scale-105 dark:border-zinc-700 dark:bg-white dark:text-zinc-950">
-              {PROFILE.monogram}.
+              LW
             </span>
             <div className="hidden sm:block">
               <div className="text-sm font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-                {PROFILE.shortName}
+                {studioName}
               </div>
               <div className="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
-                UI · Full-Stack
+                {lang === "id" ? "Jasa Website" : "Web Development"}
               </div>
             </div>
           </a>
 
           {/* Desktop Center Links */}
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden items-center gap-1 lg:flex">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className={`relative rounded-xl px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                  className={`relative rounded-xl px-2.5 py-1.5 text-sm font-medium transition-colors ${
                     isActive
                       ? "text-zinc-950 dark:text-white"
                       : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
@@ -183,7 +186,7 @@ export function Navbar() {
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Toggle Menu"
-              className="flex h-8 w-8 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-800 md:hidden dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+              className="flex h-8 w-8 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-800 lg:hidden dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -198,7 +201,7 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
-              className="mt-2 rounded-2xl border border-zinc-200 bg-white/95 p-3 shadow-xl backdrop-blur-xl md:hidden dark:border-zinc-800 dark:bg-zinc-950/95"
+              className="mt-2 rounded-2xl border border-zinc-200 bg-white/95 p-3 shadow-xl backdrop-blur-xl lg:hidden dark:border-zinc-800 dark:bg-zinc-950/95"
             >
               <div className="flex flex-col gap-1">
                 {NAV_ITEMS.map((item) => (

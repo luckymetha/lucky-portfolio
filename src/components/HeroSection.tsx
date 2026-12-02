@@ -54,7 +54,7 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b border-zinc-200/80 pt-28 pb-16 sm:pt-36 sm:pb-24 dark:border-zinc-800/80"
+      className="relative scroll-mt-24 overflow-hidden border-b border-zinc-200/80 pt-28 pb-16 sm:pt-36 sm:pb-24 dark:border-zinc-800/80"
     >
       {/* Architectural Grid + Soft Ambient Glow */}
       <div className="bg-architectural-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_45%,transparent_85%)]" />
@@ -79,7 +79,7 @@ export function HeroSection() {
             </motion.div>
 
             {/* Headline */}
-            <motion.h1
+            <motion.h2
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.08 }}
@@ -90,7 +90,7 @@ export function HeroSection() {
                 {t(PROFILE.heroTitleAccent)}
               </span>{" "}
               {t(PROFILE.heroTitleSuffix)}
-            </motion.h1>
+            </motion.h2>
 
             {/* Subtitle */}
             <motion.p

@@ -21,8 +21,8 @@ export function PortfolioClient() {
     <div className="relative min-h-screen overflow-x-clip bg-[var(--bg-page)] text-[var(--text-primary)]">
       <Navbar />
       <main>
-        <HeroSection />
         <StudioSection />
+        <HeroSection />
         <ProjectsSection onSelectProject={setSelectedProject} />
         <LabsSection onSelectProject={setSelectedProject} />
         <ExperienceSection />
