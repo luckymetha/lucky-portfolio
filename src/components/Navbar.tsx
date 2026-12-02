@@ -9,6 +9,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { PROFILE, UI_COPY } from "@/data/portfolio-data";
 
 const NAV_ITEMS = [
+  { id: "studio", key: "studio" as const },
   { id: "work", key: "work" as const },
   { id: "labs", key: "labs" as const },
   { id: "experience", key: "experience" as const },

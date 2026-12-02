@@ -1,0 +1,194 @@
+[
+    {
+        "brand": "Atlas Studio",
+        "name": "Profil Perusahaan",
+        "category": "Bisnis",
+        "headline": "Strategi dan desain untuk bisnis yang terus bergerak.",
+        "action": "Kenali studio",
+        "blocks": [
+            "Strategi merek",
+            "Pengembangan web",
+            "Desain produk"
+        ],
+        "variant": "split",
+        "paper": "#e1edda",
+        "ink": "#142d27",
+        "photo": "photo-1497366754035-f200968a6e72"
+    },
+    {
+        "brand": "Fokus Digital",
+        "name": "Landing Page Jasa",
+        "category": "Bisnis",
+        "headline": "Satu halaman untuk membuat penawaranmu lebih jelas.",
+        "action": "Jadwalkan konsultasi",
+        "blocks": [
+            "Audit awal",
+            "Rencana kerja",
+            "Peluncuran"
+        ],
+        "variant": "campaign",
+        "paper": "#211d51",
+        "ink": "#f3efff",
+        "photo": ""
+    },
+    {
+        "brand": "Ruang Rupa",
+        "name": "Katalog Produk",
+        "category": "Toko online",
+        "headline": "Objek sehari-hari untuk ruang yang kamu sukai.",
+        "action": "Lihat koleksi",
+        "blocks": [
+            "Kursi Nara",
+            "Lampu Sora",
+            "Meja Kaji"
+        ],
+        "variant": "shop",
+        "paper": "#f5efe6",
+        "ink": "#36271f",
+        "photo": "photo-1494438639946-1ebd1d20bf85"
+    },
+    {
+        "brand": "Nadi Goods",
+        "name": "Peluncuran Produk",
+        "category": "Toko online",
+        "headline": "Dibuat untuk bepergian. Dipakai setiap hari.",
+        "action": "Jelajahi produk",
+        "blocks": [
+            "Desain ringkas",
+            "Material pilihan",
+            "Edisi pertama"
+        ],
+        "variant": "product",
+        "paper": "#e6ecdf",
+        "ink": "#24321c",
+        "photo": "photo-1553062407-98eeb64c6a62"
+    },
+    {
+        "brand": "Klinik Nusa",
+        "name": "Portal Klinik",
+        "category": "Portal layanan",
+        "headline": "Layanan kesehatan yang mudah dijangkau.",
+        "action": "Buat janji",
+        "blocks": [
+            "Jadwal dokter",
+            "Layanan klinik",
+            "Lokasi"
+        ],
+        "variant": "portal",
+        "paper": "#dbf0eb",
+        "ink": "#103f3b",
+        "photo": "photo-1576091160399-112ba8d25d1d"
+    },
+    {
+        "brand": "Akademi Arah",
+        "name": "Portal Kursus",
+        "category": "Portal layanan",
+        "headline": "Mulai belajar dengan jalur yang sesuai tujuanmu.",
+        "action": "Cari kelas",
+        "blocks": [
+            "Bahasa Inggris",
+            "Komputer",
+            "Persiapan karier"
+        ],
+        "variant": "courses",
+        "paper": "#e5eaff",
+        "ink": "#182b5a",
+        "photo": "photo-1524178232363-1fb2b075b655"
+    },
+    {
+        "brand": "Kelola",
+        "name": "Dashboard Operasional",
+        "category": "Portal layanan",
+        "headline": "Ringkasan operasional",
+        "action": "Buka laporan",
+        "blocks": [
+            "Transaksi",
+            "Inventaris",
+            "Laporan"
+        ],
+        "variant": "dashboard",
+        "paper": "#e7edf7",
+        "ink": "#152744",
+        "photo": ""
+    },
+    {
+        "brand": "Studio Reka",
+        "name": "Portofolio Kreatif",
+        "category": "Karya & acara",
+        "headline": "Desain yang berani mengambil ruang.",
+        "action": "Lihat karya",
+        "blocks": [
+            "Identitas visual",
+            "Desain web",
+            "Kampanye"
+        ],
+        "variant": "creative",
+        "paper": "#f5e2e9",
+        "ink": "#42192b",
+        "photo": "photo-1499951360447-b19be8fe80f5"
+    },
+    {
+        "brand": "Temu Rupa",
+        "name": "Undangan Acara",
+        "category": "Karya & acara",
+        "headline": "Satu hari untuk bertemu.",
+        "action": "Konfirmasi hadir",
+        "blocks": [
+            "Sabtu, 18 Juli",
+            "Bandung",
+            "Pukul 16.00"
+        ],
+        "variant": "event",
+        "paper": "#f4e6d5",
+        "ink": "#543522",
+        "photo": "photo-1511795409834-ef04bbd61622"
+    },
+    {
+        "brand": "Jurnal Sore",
+        "name": "Editorial & Blog",
+        "category": "Karya & acara",
+        "headline": "Cerita dari jalan yang jarang kita lewati.",
+        "action": "Baca edisi ini",
+        "blocks": [
+            "Catatan kota",
+            "Wawancara",
+            "Esai foto"
+        ],
+        "variant": "editorial",
+        "paper": "#eee9e0",
+        "ink": "#2c2a26",
+        "photo": "photo-1511988617509-a57c8a288659"
+    },
+    {
+        "brand": "Dapur Sabtu",
+        "name": "Restoran & Menu",
+        "category": "Bisnis",
+        "headline": "Sajian hangat, setiap hari.",
+        "action": "Reservasi",
+        "blocks": [
+            "Menu utama",
+            "Hidangan penutup",
+            "Minuman"
+        ],
+        "variant": "restaurant",
+        "paper": "#291c18",
+        "ink": "#ffe8d0",
+        "photo": "photo-1517248135467-4c7edcad34c4"
+    },
+    {
+        "brand": "Ruang Huni",
+        "name": "Properti & Listing",
+        "category": "Bisnis",
+        "headline": "Temukan ruang untuk bab berikutnya.",
+        "action": "Cari properti",
+        "blocks": [
+            "Apartemen",
+            "Rumah",
+            "Ruko"
+        ],
+        "variant": "property",
+        "paper": "#e2eced",
+        "ink": "#193938",
+        "photo": "photo-1600596542815-ffad4c1539a9"
+    }
+]

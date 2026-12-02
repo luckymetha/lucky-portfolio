@@ -932,6 +932,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
 
 export const UI_COPY = {
   nav: {
+    studio: { id: "Studio", en: "Studio" },
     work: { id: "Karya", en: "Work" },
     labs: { id: "Eksperimen", en: "Labs" },
     experience: { id: "Pengalaman", en: "Experience" },
