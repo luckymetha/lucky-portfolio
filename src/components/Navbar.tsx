@@ -10,7 +10,6 @@ import { UI_COPY } from "@/data/portfolio-data";
 import { studioName } from "@/data/studio";
 
 const NAV_ITEMS = [
-  { id: "studio", key: "studio" as const },
   { id: "top", key: "profile" as const },
   { id: "work", key: "work" as const },
   { id: "labs", key: "labs" as const },
@@ -30,7 +29,7 @@ export function Navbar() {
     () => false
   );
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("studio");
+  const [activeSection, setActiveSection] = useState<string>("top");
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const { scrollYProgress } = useScroll();
@@ -78,8 +77,8 @@ export function Navbar() {
           }`}
         >
           {/* Brand Monogram */}
-          <a
-            href="#studio"
+          <Link
+            href="/"
             aria-label={studioName}
             className="group flex items-center gap-2.5 focus:outline-none"
           >
@@ -94,7 +93,7 @@ export function Navbar() {
                 {lang === "id" ? "Jasa Website" : "Web Development"}
               </div>
             </div>
-          </a>
+          </Link>
 
           {/* Desktop Center Links */}
           <div className="hidden items-center gap-1 lg:flex">

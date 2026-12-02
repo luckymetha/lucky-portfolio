@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import type { ProjectItem } from "@/types/portfolio";
 import { Navbar } from "./Navbar";
 import { HeroSection } from "./HeroSection";
-import { StudioSection } from "./StudioSection";
 import { ProjectsSection } from "./ProjectsSection";
 import { LabsSection } from "./LabsSection";
 import { ExperienceSection } from "./ExperienceSection";
@@ -21,7 +20,6 @@ export function PortfolioClient() {
     <div className="relative min-h-screen overflow-x-clip bg-[var(--bg-page)] text-[var(--text-primary)]">
       <Navbar />
       <main>
-        <StudioSection />
         <HeroSection />
         <ProjectsSection onSelectProject={setSelectedProject} />
         <LabsSection onSelectProject={setSelectedProject} />
